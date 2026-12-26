@@ -6,7 +6,7 @@ GoshtPak is a meat price and weight checker for Pakistan. December 2026, winter 
 
 **Live demo:** https://abbasmomand98-jpg.github.io/goshtpak-meat-price-weight-checker/
 **Code:** https://github.com/abbasmomand98-jpg/goshtpak-meat-price-weight-checker
-Behance case study: {{BEHANCE_URL}}
+Behance case study: https://www.behance.net/gallery/260483853/GoshtPak-Meat-Price-Weight-Checker-(UX-Concept)
 
 ## The sample story
 
