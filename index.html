@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoshtPak — Meat Price &amp; Weight Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">G</span> GoshtPak</div>
+  <p class="tagline">Rs 1,600 official. Shops charge Rs 3,400. — meat price &amp; weight checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — Bushra Bibi, 45, Lahore, family of 6, her weekly basket, and the sample 900g weight are sample data for this UX concept demo. Real rates are dated: Lahore reported 29 Nov 2026, PBS averages to 17 Dec 2026, Lahore chicken official 24 Dec 2026, Karachi list 5 Dec 2026. Unofficial concept, not affiliated with PBS or any price authority.</p>
+</header>
+
+<nav class="tabs" aria-label="GoshtPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-rates" class="tab-btn" data-tab="rates">Rates</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — SHOP PRICE vs NOTIFIED / PBS RATE</p>
+    <h2>Rs 1,600 official. Shops charge Rs 3,400.</h2>
+    <p class="hint">Lahore, reported 29 Nov 2026: mutton selling Rs 3,400/kg against notified Rs 1,600; beef Rs 1,600 against notified Rs 800. PBS national averages (week ended 17 Dec 2026) sit in between: mutton Rs 2,408, beef with bone Rs 1,286. Pick your city and item, enter the price per kg you were charged, how many kg you paid for, and the grams you actually received.</p>
+    <div class="verify-row">
+      <label>City
+        <select id="check-city"></select>
+      </label>
+      <label>Item
+        <select id="check-item"></select>
+      </label>
+      <label>Price charged (Rs per kg)
+        <input id="check-price" type="number" min="0" step="1" value="3400">
+      </label>
+      <label>Kg paid for
+        <input id="check-kg" type="number" min="0" step="0.25" value="1">
+      </label>
+      <label>Grams actually received
+        <input id="check-grams" type="number" min="0" step="10" value="900">
+      </label>
+      <button id="check-btn">Check the price</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert warn"><strong>OVER THE NOTIFIED RATE? ASK FOR THE RATE LIST</strong><p>Mutton Rs 3,400 vs notified Rs 1,600 = Rs 1,800 over, 112.5% over. Beef Rs 1,600 vs Rs 800 = double. And a sample 900g sold as 1kg at Rs 3,400/kg really costs Rs 3,778/kg — short weight adds 11.1% before extra bone.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">PLANNER — A WEEK OF MEAT, PRICED HONESTLY</p>
+    <h2>Rs 4,238 notified. Rs 7,638 at shops.</h2>
+    <p class="hint">Bushra Bibi, 45, Lahore, family of 6 (sample). Her weekly basket — 1kg mutton, 2kg beef, 2kg chicken dressed — is Rs 4,238 at notified/official rates, Rs 6,018 at PBS averages, and Rs 7,638 at shop rates: Rs 3,400/week over, Rs 13,600 in 4 weeks. Chicken is held at the Lahore official Rs 519/kg (24 Dec 2026) in all three columns. Pick a preset to re-price.</p>
+    <div class="verify-row">
+      <label>Preset
+        <select id="plan-preset"></select>
+      </label>
+      <button id="plan-btn">Price the basket</button>
+    </div>
+    <div id="plan-result"></div>
+    <h3>Before-you-buy checklist — 7 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>BUSHRA BIBI, 45, LAHORE — FAMILY OF 6 (SAMPLE)</strong><p>Notified Rs 4,238/week vs PBS Rs 6,018 vs shop Rs 7,638. The gap is Rs 3,400 every week — knowing the notified rate is the cheapest saving at the butcher.</p></div>
+  </section>
+
+  <section class="card" id="section-rates" style="display:none">
+    <p class="eyebrow">RATES — NOTIFIED, PBS, EVERY RATE DATED</p>
+    <h2>Official, PBS and shop rates have split apart.</h2>
+    <p class="hint">Lahore notified mutton Rs 1,600 vs selling Rs 3,400 (29 Nov 2026); PBS mutton Rs 2,407.54 and beef Rs 1,285.66 (week ended 17 Dec 2026, +14.59% and +11.06% YoY). Chicken: Lahore official live Rs 358 vs dressed Rs 519 (24 Dec 2026) — dressing removes roughly a third of the weight, so dressed meat always costs more per kg than the live bird.</p>
+    <h3>Dated rates</h3>
+    <div id="rates-list"></div>
+    <h3>PBS trend — mutton, beef, live broiler</h3>
+    <div id="trend-list"></div>
+    <div class="alert warn"><strong>LIVE ≠ DRESSED — COMPARE LIKE WITH LIKE</strong><p>About 1.5kg of live chicken yields about 1kg dressed. Lahore: 1.5kg live at Rs 358 = Rs 537 for ~1kg dressed, against the official dressed Rs 519/kg. Karachi (5 Dec 2026): 1.5kg live at Rs 426 = Rs 639, against dressed Rs 640/kg. A live quote is never a dressed price.</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · MEAT QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means no split rate, short weight or live-versus-dressed switch can fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>RS 1,600 OFFICIAL. ASK FOR THE RATE.</strong><p>Rate, cut, weight, live-or-dressed — four questions before the money leaves your hand. (Bushra Bibi and the 900g weight are sample.)</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>GoshtPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with PBS or any price authority. Bushra Bibi, her weekly basket and the sample 900g weight are sample data. Lahore rates reported 29 Nov 2026, PBS averages dated to 17 Dec 2026, chicken rates dated 5 and 24 Dec 2026, as labelled.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
